@@ -1,0 +1,50 @@
+# kanban-app-deployment.yaml
+# définit le déploiement de l'application backend Kanban
+
+apiVersion: apps/v1    # Version de l'API Kubernetes à utiliser
+kind: Deployment       # Type de ressource Kubernetes (ici un Deployment)
+metadata:
+  name: kanban-app     # Nom du déploiement
+  labels:
+    app: kanban-app    # Étiquette pour identifier ce déploiement
+spec:
+  replicas: 1          # Nombre de réplicas (pods) à créer
+  selector:
+    matchLabels:
+      app: kanban-app  # Sélecteur pour identifier les pods gérés par ce déploiement
+  template:
+    metadata:
+      labels:
+        app: kanban-app  # Étiquette appliquée aux pods créés
+    spec:
+      containers:
+      - name: kanban-app                # Nom du conteneur
+        image: httpd:alpine             # Utiliser Apache httpd au lieu de Node.js
+        command: ["httpd-foreground"]   # Commande pour démarrer Apache en premier plan
+        ports:
+        - containerPort: 3000           # Port exposé par le conteneur
+        env:                            # Variables d'environnement pour le conteneur
+        - name: POSTGRES_HOST           # Nom d'hôte de la base de données
+          value: postgres               # Correspond au nom du service PostgreSQL
+        - name: POSTGRES_DB             # Nom de la base de données
+          valueFrom:
+            configMapKeyRef:            # Référence à la ConfigMap PostgreSQL
+              name: postgres-config     # Nom de la ConfigMap
+              key: POSTGRES_DB          # Clé dans la ConfigMap
+        - name: POSTGRES_USER           # Utilisateur de la base de données
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-config
+              key: POSTGRES_USER
+        - name: POSTGRES_PASSWORD       # Mot de passe de la base de données
+          valueFrom:
+            configMapKeyRef:
+              name: postgres-config
+              key: POSTGRES_PASSWORD
+        resources:                      # Limites de ressources pour le conteneur
+          limits:
+            cpu: "0.5"                  # Maximum 0.5 CPU
+            memory: "256Mi"             # Maximum 256 Mo de mémoire
+          requests:
+            cpu: "0.1"                  # Demande minimale de 0.1 CPU
+            memory: "128Mi"             # Demande minimale de 128 Mo de mémoire

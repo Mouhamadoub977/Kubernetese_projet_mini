@@ -1,0 +1,36 @@
+# ingress.yaml
+# définit l'Ingress pour exposer les services à l'extérieur du cluster
+
+apiVersion: networking.k8s.io/v1  # Version de l'API Kubernetes pour les Ingress
+kind: Ingress                     # Type de ressource
+metadata:
+  name: kanban-ingress            # Nom de l'Ingress
+  annotations:
+    # Annotations pour configurer l'Ingress Controller
+    nginx.ingress.kubernetes.io/rewrite-target: /  # Réécriture des URL
+spec:
+  rules:
+  - host: kanban.local            # Nom d'hôte (vous pouvez le modifier selon vos besoins)
+    http:
+      paths:
+      - path: /                   # Chemin racine
+        pathType: Prefix          # Type de chemin (Prefix = correspond à tous les chemins commençant par ce préfixe)
+        backend:
+          service:
+            name: kanban-ui       # Service à exposer
+            port:
+              number: 80          # Port du service
+      - path: /api                # Chemin pour l'API
+        pathType: Prefix
+        backend:
+          service:
+            name: kanban-app      # Service backend
+            port:
+              number: 3000        # Port du service
+      - path: /adminer            # Chemin pour Adminer
+        pathType: Prefix
+        backend:
+          service:
+            name: adminer         # Service Adminer
+            port:
+              number: 8080        # Port du service

@@ -1,0 +1,34 @@
+# kanban-ui-deployment.yaml
+# définit le déploiement de l'interface utilisateur Kanban
+
+apiVersion: apps/v1   # Version de l'API Kubernetes
+kind: Deployment      # Type de ressource
+metadata:
+  name: kanban-ui     # Nom du déploiement
+  labels:
+    app: kanban-ui    # Étiquette pour ce déploiement
+spec:
+  replicas: 1         # Nombre de réplicas
+  selector:
+    matchLabels:
+      app: kanban-ui  # Sélecteur pour les pods
+  template:
+    metadata:
+      labels:
+        app: kanban-ui  # Étiquette pour les pods
+    spec:
+      containers:
+      - name: kanban-ui                 # Nom du conteneur
+        image: nginx:alpine             # Remplacer par une image accessible
+        ports:
+        - containerPort: 80             # Port exposé par le conteneur
+        env:
+        - name: API_URL                 # URL de l'API backend
+          value: "http://kanban-app:3000"  # Utilise le nom du service backend
+        resources:
+          limits:
+            cpu: "0.3"                  # Maximum 0.3 CPU
+            memory: "128Mi"             # Maximum 128 Mo de mémoire
+          requests:
+            cpu: "0.1"                  # Demande minimale de 0.1 CPU
+            memory: "64Mi"              # Demande minimale de 64 Mo de mémoire

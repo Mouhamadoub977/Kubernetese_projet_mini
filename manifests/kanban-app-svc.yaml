@@ -1,0 +1,15 @@
+# kanban-app-svc.yaml
+# définit le service pour exposer l'application backend Kanban
+
+apiVersion: v1        # Version de l'API Kubernetes
+kind: Service         # Type de ressource (Service)
+metadata:
+  name: kanban-app    # Nom du service
+spec:
+  selector:
+    app: kanban-app   # Sélectionne les pods avec l'étiquette app=kanban-app
+  ports:
+  - port: 3000        # Port sur lequel le service est exposé (inchangé pour maintenir la compatibilité)
+    targetPort: 80    # Port cible sur les pods (modifié pour pointer vers le port 80 d'Apache)
+    nodePort: 30081   # Port exposé sur le nœud
+  type: NodePort      # Type de service (NodePort = accessible depuis l'extérieur)

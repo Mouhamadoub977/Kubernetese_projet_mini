@@ -1,0 +1,15 @@
+# kanban-ui-svc.yaml
+# définit le service pour exposer l'interface utilisateur Kanban
+
+apiVersion: v1       # Version de l'API Kubernetes
+kind: Service        # Type de ressource
+metadata:
+  name: kanban-ui    # Nom du service
+spec:
+  selector:
+    app: kanban-ui   # Sélectionne les pods avec l'étiquette app=kanban-ui
+  ports:
+  - port: 80         # Port sur lequel le service est exposé
+    targetPort: 80   # Port cible sur les pods
+    nodePort: 30080  # Port exposé sur le nœud
+  type: NodePort     # Type de service (NodePort = accessible depuis l'extérieur)

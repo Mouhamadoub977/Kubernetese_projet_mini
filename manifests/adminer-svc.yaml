@@ -1,0 +1,15 @@
+# adminer-svc.yaml
+# définit le service pour exposer Adminer
+
+apiVersion: v1       # Version de l'API Kubernetes
+kind: Service        # Type de ressource
+metadata:
+  name: adminer      # Nom du service
+spec:
+  selector:
+    app: adminer     # Sélectionne les pods avec l'étiquette app=adminer
+  ports:
+  - port: 8080       # Port sur lequel le service est exposé
+    targetPort: 8080 # Port cible sur les pods
+    nodePort: 30082  # Port exposé sur le nœud
+  type: NodePort     # Type de service (NodePort = accessible depuis l'extérieur)

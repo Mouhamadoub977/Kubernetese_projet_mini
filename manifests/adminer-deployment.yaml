@@ -1,0 +1,34 @@
+# adminer-deployment.yaml
+# définit le déploiement d'Adminer (outil d'administration de base de données)
+
+apiVersion: apps/v1   # Version de l'API Kubernetes
+kind: Deployment      # Type de ressource
+metadata:
+  name: adminer       # Nom du déploiement
+  labels:
+    app: adminer      # Étiquette pour ce déploiement
+spec:
+  replicas: 1         # Nombre de réplicas
+  selector:
+    matchLabels:
+      app: adminer    # Sélecteur pour les pods
+  template:
+    metadata:
+      labels:
+        app: adminer  # Étiquette pour les pods
+    spec:
+      containers:
+      - name: adminer                # Nom du conteneur
+        image: adminer:4.8.1         # Image Docker d'Adminer
+        ports:
+        - containerPort: 8080        # Port exposé par le conteneur
+        env:
+        - name: ADMINER_DEFAULT_SERVER  # Serveur par défaut pour Adminer
+          value: postgres               # Nom du service PostgreSQL
+        resources:
+          limits:
+            cpu: "0.2"               # Maximum 0.2 CPU
+            memory: "128Mi"          # Maximum 128 Mo de mémoire
+          requests:
+            cpu: "0.1"               # Demande minimale de 0.1 CPU
+            memory: "64Mi"           # Demande minimale de 64 Mo de mémoire
